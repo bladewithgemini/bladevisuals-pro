@@ -1,24 +1,15 @@
 {
-  "schemaVersion": 1,
-  "id": "bladevisuals",
-  "version": "1.0.0",
-  "name": "BladeVisuals",
-  "description": "Custom PvP Visuals by Blade & Spark",
-  "authors": ["Blade"],
-  "license": "CC0-1.0",
-  "environment": "client",
-  "entrypoints": {
-    "client": [
-      "ru.blade.visuals.BladeVisualsClient"
-    ]
-  },
-  "mixins": [
-    "bladevisuals.client.mixins.json"
+  "required": true,
+  "package": "ru.blade.visuals.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SimpleOptionMixin",
+    "NoHurtCamMixin",
+    "HitColorMixin",
+    "CustomHandMixin",
+    "CustomSkyMixin"
   ],
-  "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "1.21.4",
-    "java": ">=21",
-    "fabric-api": "*"
+  "injectors": {
+    "defaultRequire": 1
   }
 }
