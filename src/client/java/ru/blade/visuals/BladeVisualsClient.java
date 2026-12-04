@@ -373,3 +373,31 @@ public class BladeVisualsClient implements ClientModInitializer {
 
         private Component getHitColorText() {
             String[] c = {"§cВаниль", "§dМалиновый", "§bНеон-голубой", "§6Золотой", "§5Фиолетовый"};
+                        return Component.literal("HitColor: " + c[hitColorMode]);
+        }
+
+        private Component getStyleText() {
+            String[] s = {"§bКлассика", "§bМинимал", "§bАнархия / ФТ", "§bДуэльный"};
+            return Component.literal("Стиль Target: " + s[targetHudStyle]);
+        }
+
+        private Component getOpacityText() {
+            String[] o = {"§bСтекло (45%)", "§bУльтра (20%)", "§bСредний (75%)", "§bПлотный (90%)"};
+            return Component.literal("Фон: " + o[opacityMode]);
+        }
+
+        @Override
+        public void render(GuiGraphics gui, int mouseX, int mouseY, float delta) {
+            int cx = this.width / 2;
+            int topY = this.height / 2 - 138;
+            gui.fill(cx - 100, topY, cx + 100, topY + 266, getPanelBackgroundColor());
+            gui.fill(cx - 100, topY, cx + 100, topY + 2, 0xFF00E5FF);
+            gui.drawCenteredString(this.font, "§b§lBLADE VISUALS §7", cx, topY + 10, 0xFFFFFFFF);
+            super.render(gui, mouseX, mouseY, delta);
+        }
+
+        @Override
+        public boolean isPauseScreen() { return false; }
+    }
+}
+
