@@ -48,6 +48,11 @@ public class BladeVisualsClient implements ClientModInitializer {
     public static boolean autoSprintEnabled = true;
     public static boolean targetHudEnabled = true;
     public static boolean bladeHudEnabled = true;
+    public static boolean customHandEnabled = true;
+    public static float handX = 0.0f;
+    public static float handY = -0.10f;
+    public static float handZ = 0.0f;
+    public static float handScale = 0.90f;
 
     public static int hitColorMode = 2;
     public static int opacityMode = 0;
