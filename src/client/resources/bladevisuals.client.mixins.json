@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "ru.blade.visuals.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SimpleOptionMixin",
+    "NoHurtCamMixin",
+    "HitColorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
