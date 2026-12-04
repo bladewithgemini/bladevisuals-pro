@@ -14,14 +14,11 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -48,6 +45,7 @@ public class BladeVisualsClient implements ClientModInitializer {
     public static boolean autoSprintEnabled = true;
     public static boolean targetHudEnabled = true;
     public static boolean bladeHudEnabled = true;
+
     public static boolean customHandEnabled = true;
     public static float handX = 0.0f;
     public static float handY = -0.10f;
@@ -316,93 +314,4 @@ public class BladeVisualsClient implements ClientModInitializer {
         PlayerInfo entry = client.getConnection().getPlayerInfo(client.player.getUUID());
         return entry != null ? entry.getLatency() : 0;
     }
-
-    public static class BladeClickGui extends Screen {
-        protected BladeClickGui() { super(Component.literal("BladeVisuals Menu")); }
-
-        @Override
-        protected void init() {
-            int cx = this.width / 2;
-            int y = this.height / 2 - 115;
-
-            this.addRenderableWidget(Button.builder(Component.literal("CustomHitbox: " + (customHitboxEnabled ? "§aВКЛ" : "§cВЫКЛ")), b -> {
-                customHitboxEnabled = !customHitboxEnabled;
-                b.setMessage(Component.literal("CustomHitbox: " + (customHitboxEnabled ? "§aВКЛ" : "§cВЫКЛ")));
-            }).bounds(cx - 85, y, 170, 20).build());
-
-            this.addRenderableWidget(Button.builder(Component.literal("ReachCircle: " + (reachCircleEnabled ? "§aВКЛ" : "§cВЫКЛ")), b -> {
-                reachCircleEnabled = !reachCircleEnabled;
-                b.setMessage(Component.literal("ReachCircle: " + (reachCircleEnabled ? "§aВКЛ" : "§cВЫКЛ")));
-            }).bounds(cx - 85, y + 24, 170, 20).build());
-
-            this.addRenderableWidget(Button.builder(Component.literal("NoHurtCam: " + (noHurtCamEnabled ? "§aВКЛ" : "§cВЫКЛ")), b -> {
-                noHurtCamEnabled = !noHurtCamEnabled;
-                b.setMessage(Component.literal("NoHurtCam: " + (noHurtCamEnabled ? "§aВКЛ" : "§cВЫКЛ")));
-            }).bounds(cx - 85, y + 48, 170, 20).build());
-
-            this.addRenderableWidget(Button.builder(Component.literal("FullBright: " + (fullBrightEnabled ? "§aВКЛ" : "§cВЫКЛ")), b -> {
-                fullBrightEnabled = !fullBrightEnabled;
-                b.setMessage(Component.literal("FullBright: " + (fullBrightEnabled ? "§aВКЛ" : "§cВЫКЛ")));
-            }).bounds(cx - 85, y + 72, 170, 20).build());
-
-            this.addRenderableWidget(Button.builder(Component.literal("AutoSprint: " + (autoSprintEnabled ? "§aВКЛ" : "§cВЫКЛ")), b -> {
-                autoSprintEnabled = !autoSprintEnabled;
-                b.setMessage(Component.literal("AutoSprint: " + (autoSprintEnabled ? "§aВКЛ" : "§cВЫКЛ")));
-            }).bounds(cx - 85, y + 96, 170, 20).build());
-
-            this.addRenderableWidget(Button.builder(getHitColorText(), b -> {
-                hitColorMode = (hitColorMode + 1) % 5;
-                b.setMessage(getHitColorText());
-            }).bounds(cx - 85, y + 120, 170, 20).build());
-
-            this.addRenderableWidget(Button.builder(Component.literal("TargetHUD: " + (targetHudEnabled ? "§aВКЛ" : "§cВЫКЛ")), b -> {
-                targetHudEnabled = !targetHudEnabled;
-                b.setMessage(Component.literal("TargetHUD: " + (targetHudEnabled ? "§aВКЛ" : "§cВЫКЛ")));
-            }).bounds(cx - 85, y + 144, 170, 20).build());
-
-            this.addRenderableWidget(Button.builder(getStyleText(), b -> {
-                targetHudStyle = (targetHudStyle + 1) % 4;
-                b.setMessage(getStyleText());
-            }).bounds(cx - 85, y + 168, 170, 20).build());
-
-            this.addRenderableWidget(Button.builder(Component.literal("Blade HUD: " + (bladeHudEnabled ? "§aВКЛ" : "§cВЫКЛ")), b -> {
-                bladeHudEnabled = !bladeHudEnabled;
-                b.setMessage(Component.literal("Blade HUD: " + (bladeHudEnabled ? "§aВКЛ" : "§cВЫКЛ")));
-            }).bounds(cx - 85, y + 192, 170, 20).build());
-
-            this.addRenderableWidget(Button.builder(getOpacityText(), b -> {
-                opacityMode = (opacityMode + 1) % 4;
-                b.setMessage(getOpacityText());
-            }).bounds(cx - 85, y + 216, 170, 20).build());
-        }
-
-        private Component getHitColorText() {
-            String[] c = {"§cВаниль", "§dМалиновый", "§bНеон-голубой", "§6Золотой", "§5Фиолетовый"};
-                        return Component.literal("HitColor: " + c[hitColorMode]);
-        }
-
-        private Component getStyleText() {
-            String[] s = {"§bКлассика", "§bМинимал", "§bАнархия / ФТ", "§bДуэльный"};
-            return Component.literal("Стиль Target: " + s[targetHudStyle]);
-        }
-
-        private Component getOpacityText() {
-            String[] o = {"§bСтекло (45%)", "§bУльтра (20%)", "§bСредний (75%)", "§bПлотный (90%)"};
-            return Component.literal("Фон: " + o[opacityMode]);
-        }
-
-        @Override
-        public void render(GuiGraphics gui, int mouseX, int mouseY, float delta) {
-            int cx = this.width / 2;
-            int topY = this.height / 2 - 138;
-            gui.fill(cx - 100, topY, cx + 100, topY + 266, getPanelBackgroundColor());
-            gui.fill(cx - 100, topY, cx + 100, topY + 2, 0xFF00E5FF);
-            gui.drawCenteredString(this.font, "§b§lBLADE VISUALS §7", cx, topY + 10, 0xFFFFFFFF);
-            super.render(gui, mouseX, mouseY, delta);
-        }
-
-        @Override
-        public boolean isPauseScreen() { return false; }
-    }
 }
-
