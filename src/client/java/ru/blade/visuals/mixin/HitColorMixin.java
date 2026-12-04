@@ -34,7 +34,7 @@ public class HitColorMixin {
 
         for (int y = 0; y < 8; y++) {
             for (int x = 0; x < 16; x++) {
-                img.setPixelABGR(x, y, color);
+                img.setPixel(x, y, color);
             }
         }
         this.texture.upload();
