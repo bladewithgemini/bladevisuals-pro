@@ -34,7 +34,9 @@ public class BladeClickGui extends Screen {
                         String[] c = {"§7Ваниль", "§dМалина", "§bНеон", "§6Золото", "§5Фиолет"};
                         return c[BladeVisualsClient.hitColorMode];
                     },
-                    () -> BladeVisualsClient.hitColorMode = (BladeVisualsClient.hitColorMode + 1) % 5,
+                    () -> { BladeVisualsClient.hitColorMode = (BladeVisualsClient.hitColorMode + 1) % 5; BladeVisualsClient.refreshHitColor(); },
+
+                
                     () -> BladeVisualsClient.hitColorMode != 0);
 
             Panel player = new Panel("PLAYER & VISUAL", startX + 125, startY);
