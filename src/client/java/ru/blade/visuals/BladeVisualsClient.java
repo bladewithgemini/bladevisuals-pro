@@ -122,7 +122,10 @@ public class BladeVisualsClient implements ClientModInitializer {
                 if (pressingForward && canSprint) {
                     client.player.setSprinting(true);
                 }
+            }            if (targetHudEnabled && client.player != null) {
+                updateTarget(client);
             }
+
         });
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
@@ -140,7 +143,8 @@ public class BladeVisualsClient implements ClientModInitializer {
 
         HudRenderCallback.EVENT.register(this::renderAllHuds);
         WorldRenderEvents.AFTER_TRANSLUCENT.register(this::renderWorldVisuals);
-    }
+        WorldRenderEvents.START.register(this::renderCustomSky);
+
 
     public static int getPanelBackgroundColor() {
         int alpha = switch (opacityMode) {
@@ -150,6 +154,36 @@ public class BladeVisualsClient implements ClientModInitializer {
             default -> 0xE6;
         };
         return (alpha << 24) | 0x101018;
+    }
+    private void renderCustomSky(WorldRenderContext context) {
+        if (customSkyMode == 0) return;
+        int topColor;
+        int horizonColor;
+        switch (customSkyMode) {
+            case 1 -> { topColor = 0xFF060B19; horizonColor = 0xFF00A8CC; }
+            case 2 -> { topColor = 0xFF140524; horizonColor = 0xFFD81B60; }
+            case 3 -> { topColor = 0xFF0D0204; horizonColor = 0xFFB71C1C; }
+            default -> { topColor = 0xFF040407; horizonColor = 0xFF0E1018; }
+        }
+
+        com.mojang.blaze3d.systems.RenderSystem.depthMask(false);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.CoreShaders.POSITION_COLOR);
+
+        org.joml.Matrix4f matrix = context.positionMatrix();
+        com.mojang.blaze3d.vertex.Tesselator tesselator = com.mojang.blaze3d.vertex.Tesselator.getInstance();
+        com.mojang.blaze3d.vertex.BufferBuilder buffer = tesselator.begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.TRIANGLE_FAN, com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_COLOR);
+
+        buffer.addVertex(matrix, 0.0f, 100.0f, 0.0f).setColor(topColor);
+        for (int i = 0; i <= 32; i++) {
+            double angle = (2.0 * Math.PI * i) / 32;
+            buffer.addVertex(matrix, (float) (Math.cos(angle) * 100.0f), -40.0f, (float) (Math.sin(angle) * 100.0f)).setColor(horizonColor);
+        }
+        com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(buffer.buildOrThrow());
+
+        com.mojang.blaze3d.systems.RenderSystem.disableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.depthMask(true);
     }
 
     private void renderWorldVisuals(WorldRenderContext context) {
@@ -291,11 +325,16 @@ public class BladeVisualsClient implements ClientModInitializer {
             return;
         }
 
-        if (currentTarget instanceof AbstractClientPlayer targetPlayer) {
-            PlayerFaceRenderer.draw(gui, targetPlayer.getSkin(), x + 6, y + 7, 28);
-        } else {
+                try {
+            if (currentTarget instanceof AbstractClientPlayer targetPlayer && targetPlayer.getSkin() != null) {
+                PlayerFaceRenderer.draw(gui, targetPlayer.getSkin(), x + 6, y + 7, 28);
+            } else {
+                gui.fill(x + 6, y + 7, x + 34, y + 35, 0xFF252535);
+            }
+        } catch (Exception ignored) {
             gui.fill(x + 6, y + 7, x + 34, y + 35, 0xFF252535);
         }
+
 
         gui.drawString(client.font, name, x + 39, y + 6, 0xFFFFFFFF, true);
 
