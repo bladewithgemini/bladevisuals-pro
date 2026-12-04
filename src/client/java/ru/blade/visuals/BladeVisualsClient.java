@@ -144,6 +144,7 @@ public class BladeVisualsClient implements ClientModInitializer {
         HudRenderCallback.EVENT.register(this::renderAllHuds);
         WorldRenderEvents.AFTER_TRANSLUCENT.register(this::renderWorldVisuals);
         WorldRenderEvents.START.register(this::renderCustomSky);
+        }
 
 
     public static int getPanelBackgroundColor() {
