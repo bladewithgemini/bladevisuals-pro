@@ -17,7 +17,7 @@ public class HitColorMixin {
     @Shadow @Final private DynamicTexture texture;
     @Unique private int lastMode = -1;
 
-    @Inject(method = "setupOverlayColor", at = @At("HEAD"))
+    @Inject(method = "setupRenderState", at = @At("HEAD"))
     private void updateHitColor(CallbackInfo ci) {
         if (lastMode == BladeVisualsClient.hitColorMode || this.texture == null) return;
         lastMode = BladeVisualsClient.hitColorMode;
@@ -25,11 +25,11 @@ public class HitColorMixin {
         if (img == null) return;
 
         int color = switch (lastMode) {
-            case 1 -> 0xB2FF2A85;
-            case 2 -> 0xB2FF8800;
-            case 3 -> 0xB200D4FF;
-            case 4 -> 0xB2FF00AA;
-            default -> 0xB20000FF;
+            case 1 -> 0xB2FF2A85; // Малиновый
+            case 2 -> 0xB2FF8800; // Неон-голубой
+            case 3 -> 0xB200D4FF; // Золотой
+            case 4 -> 0xB2FF00AA; // Фиолетовый
+            default -> 0xB20000FF; // Ванильный красный
         };
 
         for (int y = 0; y < 8; y++) {
