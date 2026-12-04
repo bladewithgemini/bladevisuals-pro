@@ -5,7 +5,8 @@
   "client": [
     "SimpleOptionMixin",
     "NoHurtCamMixin",
-    "HitColorMixin"
+    "HitColorMixin",
+    "CustomHandMixin"
   ],
   "injectors": {
     "defaultRequire": 1
