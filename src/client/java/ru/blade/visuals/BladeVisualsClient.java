@@ -51,6 +51,7 @@ public class BladeVisualsClient implements ClientModInitializer {
     public static float handY = -0.10f;
     public static float handZ = 0.0f;
     public static float handScale = 0.90f;
+    public static int customSkyMode = 1;
 
     public static int hitColorMode = 2;
     public static int opacityMode = 0;
