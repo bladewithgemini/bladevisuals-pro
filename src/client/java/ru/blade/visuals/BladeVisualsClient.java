@@ -54,6 +54,25 @@ public class BladeVisualsClient implements ClientModInitializer {
     public static int customSkyMode = 1;
 
     public static int hitColorMode = 2;
+        public static net.minecraft.client.renderer.texture.DynamicTexture overlayTexture = null;
+
+    public static void refreshHitColor() {
+        if (overlayTexture == null || overlayTexture.getPixels() == null) return;
+        int color = switch (hitColorMode) {
+            case 1 -> 0xB2FF2A85; // Малиновый
+            case 2 -> 0xB2FF8800; // Неон-голубой
+            case 3 -> 0xB200D4FF; // Золотой
+            case 4 -> 0xB2FF00AA; // Фиолетовый
+            default -> 0xB20000FF; // Ванильный красный
+        };
+        for (int y = 0; y < 8; y++) {
+            for (int x = 0; x < 16; x++) {
+                overlayTexture.getPixels().setPixel(x, y, color);
+            }
+        }
+        overlayTexture.upload();
+    }
+
     public static int opacityMode = 0;
     public static int targetHudStyle = 0;
 
