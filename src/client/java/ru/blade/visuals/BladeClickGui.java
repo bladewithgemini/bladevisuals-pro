@@ -47,6 +47,14 @@ public class BladeClickGui extends Screen {
             player.add("FullBright", () -> BladeVisualsClient.fullBrightEnabled ? "§aВКЛ" : "§7ВЫКЛ",
                     () -> BladeVisualsClient.fullBrightEnabled = !BladeVisualsClient.fullBrightEnabled,
                     () -> BladeVisualsClient.fullBrightEnabled);
+                        player.add("Небо", () -> {
+                        String[] sky = {"§7Ваниль", "§bНеон", "§dКибер", "§cКровь", "§8Космос"};
+                        return sky[BladeVisualsClient.customSkyMode];
+                    },
+                    () -> BladeVisualsClient.customSkyMode = (BladeVisualsClient.customSkyMode + 1) % 5,
+                    () -> BladeVisualsClient.customSkyMode = (BladeVisualsClient.customSkyMode + 4) % 5,
+                    () -> BladeVisualsClient.customSkyMode != 0);
+
 
             Panel hud = new Panel("HUD & STYLE", startX + 250, startY);
             hud.add("TargetHUD", () -> BladeVisualsClient.targetHudEnabled ? "§aВКЛ" : "§7ВЫКЛ",
