@@ -19,7 +19,7 @@ import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.LevelRenderer;
+import import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -160,7 +160,7 @@ public class BladeVisualsClient implements ClientModInitializer {
                 float hb = canHit ? 0.25f : 1.0f;
 
                 AABB box = target.getBoundingBox().move(-target.getX() + tx, -target.getY() + ty, -target.getZ() + tz);
-                LevelRenderer.renderLineBox(poseStack, consumer, box, hr, hg, hb, 0.95f);
+                ShapeRenderer.renderLineBox(poseStack, consumer, box, hr, hg, hb, 0.95f);
             }
 
             if (reachCircleEnabled) {
